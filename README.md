@@ -1,62 +1,35 @@
-# Manoj Kannale — Portfolio Projects (Dec 2026)
+# Finance projects
 
-Personal projects built to support my move into **research / valuation /
-investment analysis** (primary) and **risk / compliance / FinCrime**
-(secondary), building on ~1 year of private-market data research at
-S&P Global Market Intelligence (CRISIL).
+I'm Manoj. BBA Financial Markets, worked in private market research at S&P Global / CRISIL. Building these to practise Excel, SQL and market work.
 
-> **Honesty note:** All three are personal learning projects created in
-> Dec 2026. Companies, deals, customers and inputs are **illustrative /
-> synthetic sample data**, clearly labelled in each file. They are not
-> client work, not live investment research, and contain no proprietary
-> (e.g. Capital IQ) data. I can explain every formula and query — ask me.
+## India large-cap tracker
 
----
+8 NSE stocks I follow — Reliance, TCS, HDFC Bank, Infosys, ITC, SBI, L&T, Titan — vs NIFTY 50.
 
-## 1. DCF + Trading Comps Valuation Model
-**File:** `01_DCF_Trading_Comps_Valuation_Model.xlsx`
-**Sheets:** Cover · Inputs · DCF · Comps · Sensitivity · Checks
+Data pulled 20 Dec 2026 from Yahoo Finance. Last trading day in the file is 18 Dec 2026.
 
-- 5-year forecast for a fictional "Sample Consumer Co" (₹ crore), revenue
-  growth fade, EBITDA margin, tax, capex, working capital → Free Cash Flow
-- WACC built from CAPM (Rf, beta, ERP) + after-tax cost of debt
-- Gordon-growth terminal value, EV → equity bridge (cash/debt), implied
-  share price; terminal value as % of EV
-- Trading comps: 5 illustrative peers, EV/Revenue, EV/EBITDA, P/E,
-  median/mean/min/max, implied valuation vs DCF
-- Sensitivity grid: share price across WACC × terminal growth, every cell a
-  live formula, colour-scaled
-- Checks sheet (WACC > TGR, positive FCF, TV share, sensitivity cross-check)
-- **Skills:** financial modelling, forecasting, discounting, multiples,
-  sensitivity, model auditing. Change gold inputs only — all else is formulas.
+A few numbers from that close:
+- NIFTY 50: 25,728.55, roughly flat in 1 year (-0.4%)
+- Titan: Rs 4,662.60, +21.6% in 1 year. Best in this list
+- SBI: Rs 1,112, +18.0% in 1 year
+- Infosys: Rs 1,098.90, -27.5% in 1 year. Worst here
+- Reliance: Rs 1,246, -18.6% in 1 year, -8.6% in last month
 
-## 2. SQL AML / KYC Transaction Monitoring
-**Folder:** `02_SQL_AML_KYC_Transaction_Monitoring/`
-(`aml_kyc_monitoring.sql` + its own README)
+Files:
+- `index.html` — dashboard, table + rebased chart
+- `India_LargeCap_Market_Tracker.xlsx` — summary, 1Y prices, rebased sheet, chart
+- `market_data.csv` — raw daily data, ~2 years
 
-- Schema: customers (KYC status, risk rating, PEP), accounts, transactions,
-  alerts — with synthetic sample data
-- 10 alert rules: structuring (cash just below ₹50k), high-value ≥₹10L,
-  rapid pass-through (self-join), Pending/Expired KYC activity, PEP/high-risk,
-  dormant-account activation, round amounts, velocity, cross-border,
-  EDD risk summary
-- Alert generation into a queue table + summary
-- **Skills:** SQL joins, GROUP BY/HAVING, self-joins, schema design,
-  AML typologies, CDD/EDD concepts. Runnable free in SQLite.
+Returns use adjusted close. Volatility is daily log returns, last 252 days, annualised. Not investment advice, just my tracker. Cross-check on NSE if you need official prices.
 
-## 3. Private Markets / PE-VC Deal Tracker
-**File:** `03_Private_Markets_PE_VC_Deal_Tracker.xlsx`
-**Sheets:** Dashboard · Deals · How_to_use
+Source: query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS — same format for TCS.NS, HDFCBANK.NS, INFY.NS, ITC.NS, SBIN.NS, LT.NS, TITAN.NS, ^NSEI
 
-- 20 illustrative sample deals across Fintech, Healthcare, Consumer, SaaS,
-  Infrastructure, Real Estate, Private Debt, Multi-Asset
-- Dashboard KPIs (deal count/value, average & median size, PE vs VC, India
-  share, average stake) — all formulas (COUNTIF/SUMIF/MEDIAN)
-- Sector / stage / year breakdowns + charts, filters, data validation,
-  conditional formatting
-- **Skills:** Excel analytics, dashboard design, private-markets vocabulary
-  (stage, stake, buyout/growth/credit). Designed to be extended weekly with
-  real public deals + cited sources.
+## SQL AML / KYC
 
----
+In `02_SQL_AML_KYC_Transaction_Monitoring/`. Schema + queries for structuring, pass-through, pending KYC, PEP flags. Test data is made up for this one, real customer data obviously isn't public.
 
+## Older Excel work
+
+DCF/comps model and PE/VC tracker are also in this folder. Inputs there are sample numbers, kept for modelling practice. The market tracker above is the real-data one.
+
+LinkedIn: linkedin.com/in/manojkannale
